@@ -4,8 +4,34 @@ from core import db
 import views as v
 st.set_page_config(page_title=APP_NAME, page_icon="💚", layout="wide")
 db.init()
-st.markdown("<style>h1,h2,h3{color:#14532d}div[data-testid=stMetric]{background:#f4faf6;border-radius:14px;padding:12px;box-shadow:0 1px 4px #0002}"
-            "div[data-testid=stVerticalBlockBorderWrapper]{border-radius:14px}.stButton>button{background:#14532d;color:#fff;border-radius:10px}</style>", unsafe_allow_html=True)
+st.markdown("""
+<style>
+h1, h2, h3 {
+    color: #14532d;
+}
+
+div[data-testid="stMetric"] {
+    background: #f4faf6;
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 1px 4px #0002;
+}
+
+div[data-testid="stMetric"] * {
+    color: #14532d !important;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 14px;
+}
+
+.stButton > button {
+    background: #14532d;
+    color: white;
+    border-radius: 10px;
+}
+</style>
+""", unsafe_allow_html=True)
 u = st.session_state.get("user"); P = st.Page
 pages = [P(v.home, title="Home", url_path="home", default=True), P(v.campaigns, title="Campaigns", url_path="campaigns")]
 if not u: pages.append(P(v.auth, title="Login / Register", url_path="login"))
